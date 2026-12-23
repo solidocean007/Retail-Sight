@@ -271,6 +271,15 @@ const CreatePost = () => {
     !!post.description?.trim();
 
   useEffect(() => {
+    // Recover from an install prompt or other route overlay that was removed
+    // without releasing its inline body scroll lock. This is especially
+    // important for iPad Safari and pages restored from its back/forward cache.
+    if (document.body.style.overflow === "hidden") {
+      document.body.style.removeProperty("overflow");
+    }
+  }, []);
+
+  useEffect(() => {
     if (!hasDraft || isUploading) return;
     const warnBeforeUnload = (event: BeforeUnloadEvent) => {
       event.preventDefault();

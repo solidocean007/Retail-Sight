@@ -57,6 +57,14 @@ continue.
 - Remaining interruption, restart, retry-storm, authentication, and broader
   device coverage tests remain follow-up work for the native pilot and gradual
   rollout; they are not recorded as completed.
+- On December 23, a field user and the owner reproduced an iPad Safari issue in
+  which Create Post could not scroll to its Continue button after photo
+  selection. The dashboard's iOS install prompt could leave an inline body
+  scroll lock behind when route navigation unmounted it. The prompt now restores
+  the prior overflow value during cleanup, and Create Post removes a stale lock
+  when it opens. The focused lint and full web build pass. Retest this flow on
+  the affected iPad before considering the incident closed. No Firestore,
+  Storage, Functions, or post schema change was required.
 
 ## Build 18 native authentication test
 

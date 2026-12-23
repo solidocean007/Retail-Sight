@@ -60,11 +60,16 @@ export default function InstallPrompt({ user }: { user: any }) {
   }, [user, deferredPrompt, alreadyInstalled, isIOS, isStandalone]);
 
   useEffect(() => {
-    if (visibleMobile && !isDesktop) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!visibleMobile || isDesktop) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    // The prompt lives on the dashboard, so navigating away unmounts it.
+    // Always release its scroll lock or iOS Safari can leave Create Post frozen.
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
   }, [visibleMobile, isDesktop]);
 
   // ------------------------------------------------------
